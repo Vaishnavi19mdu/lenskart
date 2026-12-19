@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dual-font pairing matching Lenskart's 2026 Lenskart Serif + Lenskart Sans redesign */
+  --font-serif: "Bodoni Moda", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-canvas: #FFFFFF;
+  --color-surface: #F6F6F6;
+  --color-surface-warm: #FBF9F7;
+  --color-ink: #111111;
+  --color-ink-muted: #666666;
+  --color-ink-subtle: #757575;
+  --color-border-hairline: #E8E8E8;
+  --color-border-strong: #DCDCDC;
+  --color-navy-accent: #000042;
+  --color-info-tint: #EEF4FF;
+  --color-whatsapp: #25D366;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #111111;
+    background-color: #FFFFFF;
+    font-optical-sizing: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  letter-spacing: -0.022em;
+  font-weight: 600;
+}
+
+/* Custom scrollbar hiding for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Leaflet editorial polish */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #F6F6F6;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14) !important;
+  border: 1px solid #E5E5E5;
+}
+.leaflet-popup-tip {
+  box-shadow: none !important;
+}
+.leaflet-bar a {
+  border-radius: 0 !important;
+  color: #111111 !important;
+  border-color: #E5E5E5 !important;
+}
+.leaflet-bar a:hover {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+}
+.lk-map-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+/* Subtle keyframes */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-drawer-right {
+  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-modal-in {
+  animation: scaleUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-toast {
+  animation: toastUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Clean custom range slider for FrameFit */
+input[type="range"].framefit-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #E5E5E5;
+  outline: none;
+}
+
+input[type="range"].framefit-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #000000;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #000000;
+  cursor: pointer;
+  border-radius: 0;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].framefit-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].framefit-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #000000;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px #000000;
+  cursor: pointer;
+  border-radius: 0;
+}
